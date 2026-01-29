@@ -1,0 +1,54 @@
+services:
+  edge:
+    image: traefik:v3.3
+    command:
+      - --api.insecure=true
+      - --providers.docker
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  postgres:
+    image: postgres:17-alpine3.20
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    environment:
+      REVISION: ${REVISION}
+    volumes:
+      - ../galfder:/app/galfder:ro
+      - ../media:/app/media:rw
+      - ../static:/app/static:ro
+    expose:
+      - "8000"
+    depends_on:
+      - postgres
+    configs:
+      - source: backend_config
+        target: /etc/config.toml
+    labels:
+      traefik.enable: true
+      traefik.http.routers.backend.rule: Host(`backend.local`)
+      traefik.http.routers.backend.entrypoints: web
+
+      traefik.http.middlewares.docs-prefix.addprefix.prefix: /docs
+      traefik.http.routers.docs.rule: Host(`docs.local`)
+      traefik.http.routers.docs.entrypoints: web
+      traefik.http.routers.docs.middlewares: docs-prefix
+
+
+configs:
+  backend_config:
+    file: config.toml

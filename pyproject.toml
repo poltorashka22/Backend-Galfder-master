@@ -1,0 +1,137 @@
+[project]
+name = "galfder"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1.7",
+    "django-asgi-lifespan>=0.4.0",
+    "django-cors-headers>=4.7.0",
+    "django-ninja>=1.3.0",
+    "django-solo>=2.4.0",
+    "django-structlog>=9.1.1",
+    "django-unfold>=0.54.0",
+    "dotenv>=0.9.9",
+    "dynaconf>=3.2.10",
+    "gunicorn>=23.0.0",
+    "haystack-ai>=2.13.2",
+    "pillow>=11.1.0",
+    "psycopg2-binary>=2.9.10",
+    "pyjwt[crypto]>=2.10.1",
+    "requests>=2.32.3",
+    "uvicorn>=0.34.0",
+    "uvloop>=0.21.0",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.2.0",
+    "ruff>=0.11.2",
+]
+[tool.ruff]
+# https://beta.ruff.rs/docs/rules/
+lint.select = [
+    "E", # PyCodeStyle errors
+    "W", # PyCodeStyle warnings
+    "I", # isort
+    "N", # pep8-naming
+    "F", # Pyflakes
+    "UP", # pyupgrade
+    "T20", # flake8-print
+    "SIM", # flake8-simplify
+    "B", # flake8-bugbear
+    "ASYNC", # flake8-asynс
+    "G", # flake8-logging-forma
+    "DTZ", # flake8-datetimez раскоментить после рефакторинг
+    "D", # - докстринги - самый душный линтер
+    "RUF", # Ruff-specific rules
+    "ANN201", # - neccecary type hints (undocument foo)
+    "ANN202", # - neccecary type hints (private foo)
+    "ANN204", # - neccecary type hints (special foo)
+    "ANN205", # - neccecary type hints (class foo)
+    "ANN206", # - neccecary type hints (static foo)
+]
+lint.ignore = [
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106", # D106 Missing docstring in public nested class
+    "D202", # D202cNo blank lines allowed after function docstring
+    "N805",
+    "B008", # B008 Do not perform function call `Depends` in argument defaults
+    "D107", # Missing docstring in `__init__`
+    "RUF001", # String contains ambiguous
+    "RUF002", # Docstring contains ambiguous
+    "RUF003", # Comment contains ambiguous
+    "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`
+]
+lint.extend-select = [
+    "B006", # mutable-argument-default
+    #    "COM812", # missing-trailing-comma
+    "PIE794", # duplicate-class-field-definition
+]
+
+# Allow unused variables when underscore-prefixed.
+lint.dummy-variable-rgx = "(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+    ".venv",
+    "env",
+    "cli.example",
+    "cli",
+]
+
+# Same as Black.
+line-length = 88
+
+# Assume Python 3.11.
+target-version = "py311"
+
+[tool.ruff.lint.isort]
+force-wrap-aliases = true
+force-single-line = true
+combine-as-imports = false
+lines-between-types = 1
+
+[tool.ruff.lint.pydocstyle]
+# Use Google-style docstrings.
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*.py" = ["D", "E402", "E501", "ANN", "N999"]
+"tests/*.py" = ["D", "DTZ", "E501", "ANN"]
+"tests/conftest.py" = ["E402"]
+
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
